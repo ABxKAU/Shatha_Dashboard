@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Shatha Market - Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{--g1:#4f6bed;--g2:#16a34a;--g3:#d97706;--all:#334155;--bg:#f4f6f8;--card:#fff;--tx:#1f2937;--mu:#6b7280;--ln:#e5e7eb;--hi:#16a34a;--bad:#b91c1c;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login form{background:#fff;border-radius:16px;padding:32px;width:100%;max-width:360px;box-shadow:0 10px 40px #0001}
+#login h1{margin:0 0 4px;font-size:22px}
+#login p{margin:0 0 20px;color:var(--mu)}
+label.f{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;padding:9px 11px;border:1px solid #d1d5db;border-radius:9px;background:#fff}
+.btn{background:var(--hi);color:#fff;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(.95)}
+.btn.sec{background:#e5e7eb;color:var(--tx)}
+.btn.danger{background:var(--bad)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--bad);margin-top:10px;min-height:20px}
+/* layout */
+#app{display:flex;min-height:100vh}
+nav{width:220px;flex:none;background:#111827;color:#e5e7eb;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+nav .brand{padding:16px;font-weight:700;font-size:16px;border-bottom:1px solid #374151}
+nav .brand small{display:block;color:#9ca3af;font-weight:400;font-size:12px}
+nav a{display:block;padding:9px 16px;color:#d1d5db;text-decoration:none;cursor:pointer}
+nav a:hover{background:#1f2937}
+nav a.on{background:#16a34a;color:#fff}
+nav .foot{margin-top:auto;padding:12px 16px;border-top:1px solid #374151;font-size:12px;color:#9ca3af}
+nav .foot button{margin-top:8px;width:100%}
+main{flex:1;min-width:0;padding:22px 26px 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;flex:1}
+.top .meta{color:var(--mu);font-size:13px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px #0000000f;border:1px solid var(--ln);min-width:0}
+.card h2{margin:0 0 10px;font-size:15px}
+.card h3{margin:14px 0 6px;font-size:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.2}
+.kpi .l{color:var(--mu);font-size:13px}
+.kpi .s{font-size:12px;color:var(--mu);margin-top:4px}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.pill.ok{background:#dcfce7;color:#166534}.pill.no{background:#fee2e2;color:#991b1b}.pill.mid{background:#fef3c7;color:#92400e}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 9px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mu);font-weight:600;background:#fafafa;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{white-space:nowrap}
+td.ar:first-child{white-space:normal}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.tw table th{cursor:pointer;white-space:nowrap}
+.ar{direction:rtl;unicode-bidi:plaintext;text-align:right}
+.bar{height:10px;border-radius:6px;background:#e5e7eb;overflow:hidden}
+.bar span{display:block;height:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips button{border:1px solid #d1d5db;background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.good{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.muted{color:var(--mu)}
+.feed{max-height:340px;overflow:auto;font-size:13px}
+.feed div{padding:4px 0;border-bottom:1px solid #f3f4f6}
+svg text{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.legend span{margin-right:14px;font-size:12px;color:var(--mu)}
+.q{border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+.q:first-child{border-top:0;margin-top:0;padding-top:0}
+.grade{display:inline-block;width:22px;text-align:center;border-radius:5px;color:#fff;font-weight:700;font-size:12px}
+.gA{background:#1a7f37}.gB{background:#7cb342}.gC{background:#f6c000;color:#222}.gD{background:#f08c00}.gE{background:#d92d20}
+.modal-bg{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:14px;padding:20px 22px;max-width:640px;width:100%;max-height:86vh;overflow:auto}
+.modal h2{margin:0 0 10px;font-size:17px}
+.modal .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.kv{display:grid;grid-template-columns:minmax(160px,40%) 1fr;gap:4px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--mu)}
+.toast{position:fixed;bottom:20px;right:20px;background:#111827;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;max-width:420px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.switch input{width:18px;height:18px}
+.colmenu{max-height:300px;overflow:auto;columns:2;font-size:13px}
+.colmenu label{display:block;break-inside:avoid}
+@media (max-width:800px){nav{position:fixed;z-index:30;left:-230px;transition:left .2s}nav.open{left:0}main{padding:14px}#menuBtn{display:inline-block!important}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login">
+  <form id="loginForm" autocomplete="on">
+    <h1>Shatha Market</h1>
+    <p>Research dashboard</p>
+    <label class="f" for="user">Username</label>
+    <input type="text" id="user" autocomplete="username" required>
+    <label class="f" for="pass">Password</label>
+    <input type="password" id="pass" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" style="width:100%;margin-top:6px" type="submit" id="loginBtn">Log in</button>
+  </form>
+</div>
+<div id="app" class="hidden">
+  <nav id="nav">
+    <div class="brand">Shatha Market<small>Research dashboard</small></div>
+    <a data-page="live">Live</a>
+    <a data-page="results">Results by group</a>
+    <a data-page="products">Products</a>
+    <a data-page="survey">Survey answers</a>
+    <a data-page="behaviour">Behaviour</a>
+    <a data-page="responses">Responses</a>
+    <a data-page="activity">Activity log</a>
+    <a data-page="settings">Settings</a>
+    <a data-page="data">Data management</a>
+    <div class="foot"><div id="lastLoad">-</div><button class="btn sec small" id="logoutBtn">Log out</button></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<div id="modal"></div>
+<script src="app.js"></script>
+</body></html>
